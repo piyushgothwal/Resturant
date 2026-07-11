@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epic Harmony</title>
+<style>
+  :root{
+    --terracotta:#c1673f;
+    --terracotta-dark:#a8552f;
+    --cream:#f6ede3;
+    --cream-2:#fbf5ee;
+    --ink:#2b2420;
+    --muted:#7a6f65;
+    --line:#e7dccb;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color:var(--ink);
+    background:var(--cream-2);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+  img{max-width:100%;display:block;}
+
+  .container{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:relative;
+    z-index:10;
+  }
+  .nav-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 40px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  .logo{
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:.3px;
+  }
+  .logo span{color:var(--terracotta);}
+  nav.links{
+    display:flex;
+    gap:34px;
+    font-size:15px;
+    color:#3a3430;
+  }
+  nav.links a{
+    position:relative;
+    transition:color .2s ease;
+  }
+  nav.links a:hover, nav.links a:focus-visible{color:var(--terracotta);}
+  .book-btn{
+    background:var(--terracotta);
+    color:#fff;
+    padding:11px 24px;
+    border-radius:24px;
+    font-size:14px;
+    letter-spacing:.2px;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .book-btn:hover{background:var(--terracotta-dark); transform:translateY(-1px);}
+
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    padding:6px;
+  }
+  .hamburger span{
+    width:24px;height:2px;background:var(--ink);display:block;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:520px;
+    background:
+      linear-gradient(180deg, rgba(30,20,12,.35) 0%, rgba(20,14,8,.55) 100%),
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10" fill="%233a2c20"/></svg>');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:url('HERO_IMAGE_URL');
+    background-size:cover;
+    background-position:center 40%;
+    z-index:-2;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(25,18,12,.25) 0%, rgba(20,14,9,.55) 100%);
+    z-index:-1;
+  }
+  .hero-content{
+    position:relative;
+    text-align:center;
+    color:#fff;
+    padding:0 20px;
+  }
+  .hero-content h1{
+    font-size:42px;
+    line-height:1.25;
+    font-weight:600;
+    max-width:640px;
+    margin:0 auto 34px;
+    text-shadow:0 2px 12px rgba(0,0,0,.25);
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    justify-content:center;
+  }
+  .btn-primary{
+    background:var(--terracotta);
+    color:#fff;
+    padding:14px 28px;
+    border-radius:26px;
+    font-size:14px;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .btn-primary:hover{background:var(--terracotta-dark); transform:translateY(-2px);}
+  .btn-outline{
+    background:rgba(255,255,255,.12);
+    color:#fff;
+    border:1px solid rgba(255,255,255,.7);
+    padding:14px 28px;
+    border-radius:26px;
+    font-size:14px;
+    backdrop-filter:blur(2px);
+    transition:background .2s ease, transform .2s ease;
+  }
+  .btn-outline:hover{background:rgba(255,255,255,.22); transform:translateY(-2px);}
+
+  /* ---------- SEASONAL SELECTION ---------- */
+  .selection{
+    background:var(--cream);
+    padding:64px 0 70px;
+  }
+  .selection-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    margin-bottom:36px;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .selection-head h2{
+    font-size:26px;
+    margin-bottom:8px;
+  }
+  .selection-head p{
+    color:var(--muted);
+    font-size:14px;
+    max-width:420px;
+  }
+  .explore-link{
+    color:var(--terracotta);
+    font-size:14px;
+    white-space:nowrap;
+    font-weight:600;
+    transition:color .2s ease;
+  }
+  .explore-link:hover{color:var(--terracotta-dark);}
+
+  .dish-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+  .dish-card{
+    background:var(--cream-2);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(60,40,20,.06);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .dish-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 14px 26px rgba(60,40,20,.12);
+  }
+  .dish-img{
+    position:relative;
+    height:150px;
+    background-size:cover;
+    background-position:center;
+  }
+  .dish-rating{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:#fff;
+    border-radius:50%;
+    width:28px;height:28px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;
+    font-weight:700;
+    color:var(--terracotta);
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+  .dish-body{
+    padding:16px 18px 20px;
+  }
+  .dish-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:14px;
+  }
+  .dish-name{
+    font-size:16px;
+    font-weight:600;
+  }
+  .dish-price{
+    font-size:13px;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .order-btn{
+    background:transparent;
+    border:1px solid var(--ink);
+    color:var(--ink);
+    padding:9px 20px;
+    border-radius:20px;
+    font-size:13px;
+    transition:all .2s ease;
+  }
+  .order-btn:hover{
+    background:var(--ink);
+    color:#fff;
+  }
+
+  /* ---------- RESERVATION ---------- */
+  .reservation{
+    background:var(--cream-2);
+    padding:70px 0 80px;
+  }
+  .reservation-wrap{
+    display:grid;
+    grid-template-columns:1fr 380px;
+    gap:60px;
+    align-items:start;
+  }
+  .reservation-info .eyebrow{
+    color:var(--terracotta);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+    display:block;
+  }
+  .reservation-info h2{
+    font-size:30px;
+    margin-bottom:20px;
+    max-width:380px;
+  }
+  .hours-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--muted);
+    font-size:14px;
+  }
+  .hours-row .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--terracotta);
+    display:inline-block;
+  }
+
+  .form-card{
+    background:#fff;
+    border-radius:14px;
+    padding:26px;
+    box-shadow:0 10px 30px rgba(60,40,20,.08);
+  }
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-bottom:14px;
+  }
+  .field label{
+    display:block;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:10px 12px;
+    font-size:14px;
+    font-family:inherit;
+    color:var(--ink);
+    background:var(--cream-2);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:2px solid var(--terracotta);
+    outline-offset:1px;
+  }
+  .field.full{margin-bottom:14px;}
+  .field textarea{resize:vertical; min-height:70px;}
+  .submit-btn{
+    width:100%;
+    background:var(--terracotta);
+    color:#fff;
+    padding:14px;
+    border-radius:24px;
+    font-size:14px;
+    margin-top:6px;
+    transition:background .2s ease;
+  }
+  .submit-btn:hover{background:var(--terracotta-dark);}
+  .submit-btn:disabled{opacity:.7; cursor:default;}
+
+  .form-note{
+    text-align:center;
+    font-size:13px;
+    color:var(--terracotta);
+    margin-top:10px;
+    min-height:16px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:#efe3d4;
+    padding:56px 0 26px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.6fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:36px;
+  }
+  .footer-brand h3{
+    font-size:19px;
+    margin-bottom:12px;
+  }
+  .footer-brand p{
+    font-size:13.5px;
+    color:var(--muted);
+    line-height:1.6;
+    max-width:280px;
+    margin-bottom:18px;
+  }
+  .socials{display:flex; gap:14px;}
+  .socials a{
+    width:34px;height:34px;
+    border-radius:50%;
+    border:1px solid #d8c8b3;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;
+    transition:background .2s ease, color .2s ease;
+  }
+  .socials a:hover{background:var(--terracotta); color:#fff; border-color:var(--terracotta);}
+
+  .footer-col h4{
+    font-size:14px;
+    margin-bottom:16px;
+  }
+  .footer-col a{
+    display:block;
+    font-size:13.5px;
+    color:var(--muted);
+    margin-bottom:10px;
+    transition:color .2s ease;
+  }
+  .footer-col a:hover{color:var(--terracotta);}
+
+  .footer-bottom{
+    border-top:1px solid #ddccb5;
+    padding-top:20px;
+    display:flex;
+    justify-content:space-between;
+    font-size:12.5px;
+    color:var(--muted);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .footer-bottom .legal{display:flex; gap:22px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px){
+    .reservation-wrap{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .footer-brand{grid-column:1/-1;}
+  }
+
+  @media (max-width: 760px){
+    nav.links{
+      position:absolute;
+      top:64px;
+      left:0;right:0;
+      background:var(--cream-2);
+      flex-direction:column;
+      padding:20px 40px;
+      gap:18px;
+      box-shadow:0 8px 20px rgba(0,0,0,.08);
+      display:none;
+    }
+    nav.links.open{display:flex;}
+    .hamburger{display:flex;}
+    .nav-wrap .book-btn{display:none;}
+    nav.links .mobile-book{
+      display:inline-block;
+      background:var(--terracotta);
+      color:#fff;
+      padding:11px 20px;
+      border-radius:24px;
+      text-align:center;
+      width:fit-content;
+    }
+
+    .hero-content h1{font-size:30px;}
+    .hero-actions{flex-direction:column; align-items:center;}
+    .hero{height:auto; padding:90px 20px;}
+
+    .dish-grid{grid-template-columns:1fr;}
+    .container{padding:0 22px;}
+
+    .selection-head{flex-direction:column; align-items:flex-start;}
+
+    .form-row{grid-template-columns:1fr;}
+
+    .footer-grid{grid-template-columns:1fr;}
+    .footer-bottom{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">Epic <span>Harmony</span></div>
+    <nav class="links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#reservations">Reservations</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#reservations" class="mobile-book">Book a Table</a>
+    </nav>
+    <a href="#reservations" class="book-btn">Book a Table</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="home" style="background-image:linear-gradient(180deg, rgba(25,18,12,.15) 0%, rgba(20,14,9,.55) 100%), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop');">
+  <div class="hero-content">
+    <h1>Artisanal Flavours, Intentionally Crafted</h1>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">View Our Menu</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+</section>
+
+<section class="selection" id="menu">
+  <div class="container">
+    <div class="selection-head">
+      <div>
+        <h2>Chef's Seasonal Selection</h2>
+        <p>A curated journey through the best ingredients the local land and sea have to offer this month.</p>
+      </div>
+      <a href="#menu" class="explore-link">Explore the full menu &rarr;</a>
+    </div>
+
+    <div class="dish-grid">
+      <div class="dish-card">
+        <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?q=80&w=800&auto=format&fit=crop');">
+          <div class="dish-rating">4.9</div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-top">
+            <span class="dish-name">Roasted Chicken Breast</span>
+            <span class="dish-price">Rs. 250</span>
+          </div>
+          <button class="order-btn">Order Now</button>
+        </div>
+      </div>
+
+      <div class="dish-card">
+        <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?q=80&w=800&auto=format&fit=crop');">
+          <div class="dish-rating">4.8</div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-top">
+            <span class="dish-name">Special Tomato Sandwich</span>
+            <span class="dish-price">Rs. 150</span>
+          </div>
+          <button class="order-btn">Order Now</button>
+        </div>
+      </div>
+
+      <div class="dish-card">
+        <div class="dish-img" style="background-image:url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop');">
+          <div class="dish-rating">4.9</div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-top">
+            <span class="dish-name">Chicken Leg Piece</span>
+            <span class="dish-price">Rs. 320</span>
+          </div>
+          <button class="order-btn">Order Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reservation" id="reservations">
+  <div class="container reservation-wrap">
+    <div class="reservation-info">
+      <span class="eyebrow">Reservations</span>
+      <h2>Secure Your Table at Epic Harmony</h2>
+      <div class="hours-row">
+        <span class="dot"></span>
+        <span>Opening Hours</span>
+      </div>
+    </div>
+
+    <form class="form-card" id="reserveForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="resDate">Date</label>
+          <input type="date" id="resDate" required>
+        </div>
+        <div class="field">
+          <label for="resTime">Time</label>
+          <select id="resTime" required>
+            <option value="17:00">5:00 PM</option>
+            <option value="18:00">6:00 PM</option>
+            <option value="19:00">7:00 PM</option>
+            <option value="20:00">8:00 PM</option>
+            <option value="21:00">9:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field full">
+        <label for="resGuests">Guests</label>
+        <select id="resGuests" required>
+          <option value="1">1 Person</option>
+          <option value="2" selected>2 People</option>
+          <option value="3">3 People</option>
+          <option value="4">4 People</option>
+          <option value="5">5+ People</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="resNotes">Special Requests (Optional)</label>
+        <textarea id="resNotes" placeholder="Birthdays, Special gatherings or wishes etc."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Reserve Your Table</button>
+      <div class="form-note" id="formNote"></div>
+    </form>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Epic Harmony</h3>
+        <p>Elevating seasonal ingredients through fire, fermentation, and unmistakable craft. A sanctuary for those who seek the art of luxury.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter">Tw</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Dining</h4>
+        <a href="#menu">Lunch</a>
+        <a href="#menu">Menu</a>
+        <a href="#menu">Dinner</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">Our Story</a>
+        <a href="#about">Careers</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Epic Harmony, crafted with intention and care.</span>
+      <div class="legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  hamburgerBtn.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reservation form
+  const reserveForm = document.getElementById('reserveForm');
+  const formNote = document.getElementById('formNote');
+  const submitBtn = document.getElementById('submitBtn');
+
+  // Set minimum date to today
+  const dateInput = document.getElementById('resDate');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+
+  reserveForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const date = document.getElementById('resDate').value;
+    const time = document.getElementById('resTime').value;
+    const guests = document.getElementById('resGuests').value;
+
+    if(!date){
+      formNote.textContent = 'Please select a date for your reservation.';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Reserving...';
+
+    setTimeout(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Reserve Your Table';
+      formNote.textContent = `Table reserved for ${guests} guest(s) on ${date} at ${time}.`;
+      reserveForm.reset();
+      document.getElementById('resGuests').value = '2';
+    }, 900);
+  });
+
+  // Order buttons
+  document.querySelectorAll('.order-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const dishName = btn.closest('.dish-card').querySelector('.dish-name').textContent;
+      const original = btn.textContent;
+      btn.textContent = 'Added ✓';
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    });
+  });
+</script>
+
+</body>
+</html>
